@@ -1,0 +1,265 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator profile for an UpReel user (PII isolated in private subcollection).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "bannerMediaType": { "type": "string", "enum": ["image", "video"] },
+        "websiteUrl": { "type": "string" },
+        "youtubeHandle": { "type": "string" },
+        "facebookHandle": { "type": "string" },
+        "instagramHandle": { "type": "string" },
+        "twitterHandle": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "likesReceivedCount": { "type": "integer" },
+        "privateAccount": { "type": "boolean" },
+        "allowMessages": { "type": "boolean" },
+        "allowComments": { "type": "boolean" },
+        "discoverable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "username", "displayName", "followersCount", "followingCount", "likesReceivedCount", "privateAccount", "allowMessages", "allowComments", "discoverable", "createdAt", "updatedAt"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Owner-only PII and blocked users list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "blockedUserIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "blockedUserIds", "createdAt", "updatedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Directed follow relationship stored under following or followers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "targetUserId", "createdAt"]
+    },
+    "LikedVideoRef": {
+      "title": "LikedVideoRef",
+      "description": "Reference to a Short liked by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "RepostedVideoRef": {
+      "title": "RepostedVideoRef",
+      "description": "Reference to a Short reposted by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "LikedCommentRef": {
+      "title": "LikedCommentRef",
+      "description": "Reference to a comment liked by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "commentId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "commentId", "videoId", "createdAt"]
+    },
+    "ShortVideo": {
+      "title": "ShortVideo",
+      "description": "Vertical short-form video post in UpReel.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorUsername": { "type": "string" },
+        "creatorDisplayName": { "type": "string" },
+        "creatorAvatarUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "musicTitle": { "type": "string" },
+        "musicArtist": { "type": "string" },
+        "musicUrl": { "type": "string" },
+        "filterName": { "type": "string" },
+        "overlayText": { "type": "string" },
+        "overlayColorHex": { "type": "string" },
+        "trimStartMs": { "type": "integer" },
+        "trimEndMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["creatorId", "creatorUsername", "creatorDisplayName", "videoUrl", "hashtags", "likesCount", "commentsCount", "viewsCount", "sharesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Comment or reply on a ShortVideo supporting text, photo, Giphy GIF, and video attachments.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["", "image", "gif", "video"] },
+        "parentCommentId": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["videoId", "authorId", "authorUsername", "text", "likesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Social notification for likes, comments, replies, follows, or DMs.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorUsername": { "type": "string" },
+        "actorAvatarUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "reply", "follow", "message"] },
+        "videoId": { "type": "string" },
+        "messagePreview": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["recipientId", "actorId", "actorUsername", "type", "read", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct message thread between two users.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "participantAId": { "type": "string" },
+        "participantAName": { "type": "string" },
+        "participantAAvatar": { "type": "string" },
+        "participantBId": { "type": "string" },
+        "participantBName": { "type": "string" },
+        "participantBAvatar": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["participantIds", "participantAId", "participantAName", "participantBId", "participantBName", "lastMessageText", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual message inside a direct message conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "text": { "type": "string" },
+        "sharedVideoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["conversationId", "senderId", "participantIds", "text", "createdAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "User-submitted safety report for a user or video.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetVideoId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["reporterId", "targetUserId", "reason", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public creator profiles"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Private user account data including email and blocked user IDs"
+    },
+    "/users/{userId}/following/{targetUserId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Accounts followed by userId"
+    },
+    "/users/{userId}/followers/{followerUserId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Followers of userId"
+    },
+    "/users/{userId}/liked_videos/{videoId}": {
+      "schema": { "$ref": "#/entities/LikedVideoRef" },
+      "description": "Videos liked by userId"
+    },
+    "/users/{userId}/reposts/{videoId}": {
+      "schema": { "$ref": "#/entities/RepostedVideoRef" },
+      "description": "Videos reposted by userId"
+    },
+    "/users/{userId}/liked_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/LikedCommentRef" },
+      "description": "Comments liked by userId"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Social notifications for userId"
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/ShortVideo" },
+      "description": "Published vertical short videos"
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/VideoComment" },
+      "description": "Comments and replies on a short video"
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct message conversations"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Messages within a direct message conversation"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "User safety reports"
+    }
+  }
+}

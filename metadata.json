@@ -1,0 +1,6 @@
+{
+  "name": "UpReel",
+  "description": "Watch Shorts. Create More. Share Everything. Short-form vertical video social platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

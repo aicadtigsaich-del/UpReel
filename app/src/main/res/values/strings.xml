@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">UpReel</string>
+    <string name="app_slogan">Watch Shorts. Create More. Share Everything.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_out">Log Out</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>
